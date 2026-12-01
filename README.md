@@ -70,15 +70,15 @@ LICENSE-Pretendard.txt            # SIL Open Font License 1.1 전문
 ## 데모 영상 · 스크린샷
 
 - 데모 영상(53초, 소리 없음, 1440×900, 7.9MB, 캡처 제약으로 6배속): [`docs/electrode-demo.mp4`](docs/electrode-demo.mp4)
-- 스크린샷 5장(2160×1350): [`docs/screenshots/`](docs/screenshots/)
+- 스크린샷 5장(1620×1013 JPEG): [`docs/screenshots/`](docs/screenshots/)
 
 | 01 히어로 | 02 믹싱 | 03 코팅 |
 |---|---|---|
-| ![히어로](docs/screenshots/01-hero.png) | ![믹싱](docs/screenshots/02-mixing.png) | ![코팅](docs/screenshots/03-coating.png) |
+| ![히어로](docs/screenshots/01-hero.jpg) | ![믹싱](docs/screenshots/02-mixing.jpg) | ![코팅](docs/screenshots/03-coating.jpg) |
 
 | 04 건조 | 05 압연 |
 |---|---|
-| ![건조](docs/screenshots/04-drying.png) | ![압연](docs/screenshots/05-calendering.png) |
+| ![건조](docs/screenshots/04-drying.jpg) | ![압연](docs/screenshots/05-calendering.jpg) |
 
 영상 시나리오: 히어로에서 반죽을 휘젓고(마우스 드래그) → 코팅 틈새 28→10 → 건조 압력을 101→5 kPa → 압연 간격 118→62 µm → 마무리. 슬라이더 조작이 실제 계산값을 바꾸는 장면을 담았습니다.
 
