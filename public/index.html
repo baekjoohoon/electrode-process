@@ -179,6 +179,18 @@
   }
 
   /* ── Top Header & Stage Navigation (Zero External Links) ─── */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: left center;
+    transform: scaleX(0);
+    z-index: 70;
+    pointer-events: none;
+  }
   .topbar {
     position: fixed;
     top: 0;
@@ -189,7 +201,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
+    gap: 10px;
     background: linear-gradient(180deg, rgba(7, 9, 13, 0.88) 0%, rgba(7, 9, 13, 0) 100%);
     pointer-events: none;
   }
@@ -225,15 +237,55 @@
     color: #07090D;
     font-weight: 800;
   }
+  .top-utils {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(13, 17, 24, 0.84);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    flex: none;
+  }
+  .util-btn {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--fg-soft);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s var(--ease), color 0.2s ease;
+  }
+  .util-btn:hover { color: var(--fg); background: rgba(238, 242, 247, 0.08); }
+  .util-btn.is-on {
+    background: rgba(232, 114, 52, 0.22);
+    color: var(--accent-hi);
+  }
 
-  @media (max-width: 780px) {
+  @media (max-width: 960px) {
     .logo-sub { display: none; }
-    .nav-btn { padding: 6px 10px; }
     .nav-ko { display: none; }
   }
-  @media (max-width: 480px) {
-    .topbar { padding: 10px 14px; }
+  @media (max-width: 780px) {
+    .nav-btn { padding: 6px 10px; font-size: 11px; }
+    .util-btn { padding: 6px 9px; font-size: 11px; }
+  }
+  @media (max-width: 560px) {
+    .topbar { padding: 10px 12px; gap: 6px; }
     .logo-text { display: none; }
+  }
+  @media (max-width: 420px) {
+    .logo-lockup { display: none; }
+    .topbar { justify-content: center; gap: 6px; }
+    .nav-btn { padding: 5px 8px; font-size: 11px; }
+    .util-btn { padding: 5px 8px; font-size: 11px; }
   }
 
   /* ── HERO: Monumental Central Vacuum Chamber Viewport ────── */
@@ -338,6 +390,8 @@
     display: block;
     width: 100%;
     height: clamp(245px, 48vh, 500px);
+    cursor: ew-resize;
+    touch-action: pan-y;
   }
 
   .hero-bottom {
@@ -722,7 +776,80 @@
     .dry-sliders { grid-template-columns: minmax(0, 1fr); }
   }
 
-  /* ── SUMMARY STRIP & FOOTER ──────────────────────────────── */
+  .cascade-chip {
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--fg-soft);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--accent);
+    border-radius: 8px;
+    padding: 7px 11px;
+    word-break: keep-all;
+  }
+  .cascade-chip--dry {
+    margin-bottom: 14px;
+    max-width: 66ch;
+  }
+  .cascade-chip.is-warn {
+    border-left-color: var(--accent-hi);
+    color: var(--accent-hi);
+    background: rgba(232, 114, 52, 0.08);
+  }
+
+  /* ── SUMMARY STRIP, REPORT BANNER & FOOTER ────────────────── */
+  .report-banner {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 24px;
+  }
+  .report-banner.is-pass { border-color: rgba(238, 242, 247, 0.32); }
+  .report-banner.is-warn { border-color: rgba(232, 114, 52, 0.45); }
+  .report-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    flex: 1 1 320px;
+  }
+  .report-grade {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--fg);
+    color: #07090D;
+  }
+  .report-grade.is-warn {
+    background: var(--accent);
+    color: #07090D;
+  }
+  .report-diag {
+    font-size: 14px;
+    color: var(--fg-soft);
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .report-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex: none;
+  }
   .summary-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -791,6 +918,8 @@
   </div>
 </div>
 
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
 <!-- Fixed Header & Internal Pill Navigation (Zero <a href> Links) -->
 <header class="topbar">
   <div class="logo-lockup">
@@ -810,6 +939,11 @@
     <button type="button" class="nav-btn" data-target="stage-drying">03 <span class="nav-ko">건조</span></button>
     <button type="button" class="nav-btn" data-target="stage-calendering">04 <span class="nav-ko">압연</span></button>
   </nav>
+
+  <div class="top-utils">
+    <button type="button" class="util-btn" id="btn-sound" aria-pressed="false" aria-label="물리 합성음 켜기/끄기">소리 꺼짐</button>
+    <button type="button" class="util-btn" id="btn-freeze" aria-pressed="false" aria-label="시뮬레이션 일시정지">일시정지</button>
+  </div>
 </header>
 
 <main>
@@ -834,6 +968,7 @@
       <div class="hero-left">
         <div class="switch-row" role="group" aria-label="챔버 압력 전환">
           <button type="button" class="sw-btn is-active" id="sw-atm">101 kPa 대기압</button>
+          <button type="button" class="sw-btn" id="sw-cmp">좌우 비교</button>
           <button type="button" class="sw-btn is-vac" id="sw-vac">6 kPa 진공</button>
         </div>
         <div class="hero-kpi-line">
@@ -924,6 +1059,7 @@
           <h2 class="act-title">구리박 위에<br><em>얇고 고르게</em> 입힌다</h2>
           <div class="act-big-num act-big-num--cu" id="c-th-big">152.9<span class="act-big-unit">µm</span></div>
           <p class="act-copy">다이 틈새와 라인 속도의 균형이 무너지면 도포 두께 편차가 커집니다. 슬라이더를 밀어 유막 변화를 실시간으로 확인하세요.</p>
+          <div class="cascade-chip" id="c-cascade">← 01 믹싱 균일도 반영 중</div>
 
           <div class="panel-box">
             <div class="gauge-item">
@@ -978,6 +1114,7 @@
 
       <h2 class="act-title">온도 대신 <em>압력</em>을 낮춘다</h2>
       <p class="act-copy">겉면이 먼저 마르면 안쪽 용매가 빠져나오며 바인더를 표면으로 끌고 올라갑니다. 같은 130°C에서도 압력을 6 kPa로 낮추면 바인더 편석이 61% 줄어듭니다.</p>
+      <div class="cascade-chip cascade-chip--dry" id="d-cascade">← 02 도포 두께 반영 중</div>
 
       <div class="dry-ctrl-strip">
         <div class="pill-row">
@@ -1057,6 +1194,7 @@
           <h2 class="act-title">눌러서<br><em>에너지 밀도</em>를 올린다</h2>
           <div class="act-big-num" id="k-den-big">1.51<span class="act-big-unit">g/cc</span></div>
           <p class="act-copy">마른 전극을 두 스틸 롤 사이로 압축해 밀도를 높입니다. 압축률 30%를 넘기면 입자가 파쇄되고 리튬 이온 통로가 막힙니다.</p>
+          <div class="cascade-chip" id="k-cascade">← 03 바인더 편석 반영 중</div>
 
           <div class="panel-box">
             <div class="gauge-item">
@@ -1101,34 +1239,46 @@
   </section>
 
   <!-- ════════════════════════════════════════════════════════
-       CLOSING SUMMARY STRIP
+       CLOSING SUMMARY STRIP — LIVE ELECTRODE REPORT
        ════════════════════════════════════════════════════════ -->
   <section class="act" id="stage-summary" data-stage="summary">
     <div class="act-inner">
       <div class="act-head">
-        <span><span class="act-idx">SUMMARY</span>4-STAGE TELEMETRY</span>
-        <span>ALL VALUES COMPUTED LIVE</span>
+        <span><span class="act-idx">SUMMARY</span>내가 만든 전극 성적표</span>
+        <span>01 → 04 LIVE COUPLED REPORT</span>
       </div>
+
+      <div class="report-banner is-pass" id="report-banner">
+        <div class="report-meta">
+          <span class="report-grade" id="rep-grade">GRADE A · 양품 전극</span>
+          <p class="report-diag" id="rep-diag">01~04 공정 조건이 모두 균형 범위입니다. 6 kPa 진공 건조로 표면 편석을 억제했습니다.</p>
+        </div>
+        <div class="report-actions">
+          <button type="button" class="pill-btn is-active" id="btn-opt-all">최적 조건 자동 맞춤</button>
+          <button type="button" class="pill-btn" id="btn-save-card">성적표 PNG 저장</button>
+        </div>
+      </div>
+
       <div class="summary-grid">
         <article class="sum-card">
           <span class="sum-no">01 · MIXING</span>
-          <div class="sum-val">680 1/s</div>
-          <p class="sum-desc">편심 교반 전단으로 고형분 덩어리 불균일 지수 1.80 해소</p>
+          <div class="sum-val" id="sum-m-val">680 1/s</div>
+          <p class="sum-desc" id="sum-m-desc">편심 교반 전단으로 고형분 덩어리 불균일 지수 해소</p>
         </article>
         <article class="sum-card">
           <span class="sum-no">02 · COATING</span>
-          <div class="sum-val">152.9 µm</div>
-          <p class="sum-desc">다이 틈새 112 µm 기준 웨트 도포 두께 및 길이 방향 편차</p>
+          <div class="sum-val" id="sum-c-val">152.9 µm</div>
+          <p class="sum-desc" id="sum-c-desc">다이 틈새 112 µm 기준 웨트 도포 두께 및 길이 방향 편차</p>
         </article>
         <article class="sum-card sum-card--cu">
           <span class="sum-no">03 · DRYING</span>
-          <div class="sum-val">5.66 → 2.19×</div>
-          <p class="sum-desc">30초 동일 시간, 압력을 6 kPa로 낮춰 표면 바인더 편석 억제</p>
+          <div class="sum-val" id="sum-d-val">5.66 → 2.19×</div>
+          <p class="sum-desc" id="sum-d-desc">동일 130°C에서 압력을 6 kPa로 낮춰 표면 바인더 편석 억제</p>
         </article>
         <article class="sum-card">
           <span class="sum-no">04 · CALENDERING</span>
-          <div class="sum-val">1.85 g/cc</div>
-          <p class="sum-desc">100 → 62 µm 압연 시 밀도 상승 및 공극률 58 → 36% 감소</p>
+          <div class="sum-val" id="sum-k-val">1.51 g/cc</div>
+          <p class="sum-desc" id="sum-k-desc">목표 두께 76 µm 압연 · 공극률 44.1% · 파쇄 위험 0%</p>
         </article>
       </div>
     </div>
@@ -1190,18 +1340,91 @@
     shutter.classList.add("is-done");
   }
 
-  /* ── 1. Navigation & Scroll-Spy (Zero <a href>) ───────────── */
+  /* ── 1. Navigation, Scroll Progress, Audio & Pause ─────────── */
   const navBtns = [...document.querySelectorAll(".nav-btn")];
   const spyIds = ["hero", "stage-mixing", "stage-coating", "stage-drying", "stage-calendering"];
   const spyEls = spyIds.map((id) => $(id)).filter(Boolean);
+  const progressBar = $("scroll-progress");
+
+  const sfx = (() => {
+    let ctx = null, on = false, lastStir = 0, lastCrack = 0;
+    function ensure() {
+      if (!ctx && (window.AudioContext || window.webkitAudioContext)) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        ctx = new AC();
+      }
+      if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+      return ctx;
+    }
+    function setOn(v) {
+      on = !!v;
+      if (on) ensure();
+      const b = $("btn-sound");
+      if (b) {
+        b.textContent = on ? "소리 켜짐" : "소리 꺼짐";
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.classList.toggle("is-on", on);
+      }
+    }
+    function tick() {
+      if (!on) return;
+      const c = ensure(); if (!c) return;
+      const now = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = "triangle"; o.frequency.setValueAtTime(640, now); o.frequency.exponentialRampToValueAtTime(320, now + 0.02);
+      g.gain.setValueAtTime(0.035, now); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
+      o.connect(g).connect(c.destination); o.start(now); o.stop(now + 0.03);
+    }
+    function vacuum(isVac) {
+      if (!on) return;
+      const c = ensure(); if (!c) return;
+      const now = c.currentTime, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(isVac ? 170 : 58, now);
+      o.frequency.exponentialRampToValueAtTime(isVac ? 58 : 150, now + 0.32);
+      f.type = "lowpass"; f.frequency.setValueAtTime(420, now);
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(0.06, now + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+      o.connect(f).connect(g).connect(c.destination); o.start(now); o.stop(now + 0.35);
+    }
+    function stir(vel) {
+      if (!on) return;
+      const tNow = performance.now();
+      if (tNow - lastStir < 95) return;
+      lastStir = tNow;
+      const c = ensure(); if (!c) return;
+      const now = c.currentTime, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain();
+      const base = 110 + clamp(vel, 0, 60) * 2.5;
+      o.type = "triangle"; o.frequency.setValueAtTime(base, now); o.frequency.exponentialRampToValueAtTime(base * 0.72, now + 0.07);
+      f.type = "bandpass"; f.frequency.setValueAtTime(base * 1.6, now); f.Q.value = 2.4;
+      g.gain.setValueAtTime(0.028, now); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+      o.connect(f).connect(g).connect(c.destination); o.start(now); o.stop(now + 0.085);
+    }
+    function crack() {
+      if (!on) return;
+      const tNow = performance.now();
+      if (tNow - lastCrack < 120) return;
+      lastCrack = tNow;
+      const c = ensure(); if (!c) return;
+      const now = c.currentTime, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain();
+      o.type = "sawtooth"; o.frequency.setValueAtTime(920, now); o.frequency.exponentialRampToValueAtTime(210, now + 0.025);
+      f.type = "highpass"; f.frequency.setValueAtTime(450, now);
+      g.gain.setValueAtTime(0.04, now); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+      o.connect(f).connect(g).connect(c.destination); o.start(now); o.stop(now + 0.032);
+    }
+    return { isOn: () => on, setOn, toggle: () => { setOn(!on); if (on) tick(); }, tick, vacuum, stir, crack };
+  })();
+  $("btn-sound").addEventListener("click", () => sfx.toggle());
 
   for (const btn of navBtns) {
     btn.addEventListener("click", () => {
+      sfx.tick();
       const el = $(btn.dataset.target);
       if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
     });
   }
   $("hero-cta").addEventListener("click", () => {
+    sfx.tick();
     $("stage-mixing").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
   });
 
@@ -1210,6 +1433,10 @@
     let active = "hero";
     for (const el of spyEls) if (el.offsetTop <= probeY) active = el.id;
     navBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.target === active));
+    if (progressBar) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      progressBar.style.transform = `scaleX(${clamp(scrollY / maxScroll, 0, 1).toFixed(4)})`;
+    }
   }
   addEventListener("scroll", updateSpy, { passive: true });
   updateSpy();
@@ -1262,33 +1489,96 @@
 
     let targetVac = 0; // 0 = 101 kPa atmospheric (5.66x), 1 = 6 kPa vacuum (2.19x)
     let vacMix = 0;
+    let splitMode = false, splitX = 0.5, dragging = false;
     let mx = 0.5, my = 0.5, smx = 0.5, smy = 0.5;
+    let lastCx = 200, lastCy = 200, lastR = 140;
     addEventListener("pointermove", (e) => {
       mx = e.clientX / Math.max(1, innerWidth);
       my = e.clientY / Math.max(1, innerHeight);
     }, { passive: true });
 
+    function syncSwitchBtns() {
+      $("sw-atm").classList.toggle("is-active", !splitMode && targetVac === 0);
+      $("sw-cmp").classList.toggle("is-active", splitMode);
+      $("sw-vac").classList.toggle("is-active", !splitMode && targetVac === 1);
+    }
     function setVacuum(isVac) {
+      splitMode = false;
       targetVac = isVac ? 1 : 0;
-      $("sw-atm").classList.toggle("is-active", !isVac);
-      $("sw-vac").classList.toggle("is-active", isVac);
+      syncSwitchBtns();
+      sfx.vacuum(isVac);
+    }
+    function setSplit(xNorm) {
+      splitMode = true;
+      splitX = clamp(xNorm, 0.08, 0.92);
+      syncSwitchBtns();
     }
     $("sw-atm").addEventListener("click", () => setVacuum(false));
+    $("sw-cmp").addEventListener("click", () => { setSplit(0.5); sfx.tick(); });
     $("sw-vac").addEventListener("click", () => setVacuum(true));
+
+    function updateSplitFromPointer(e) {
+      const rect = cv.getBoundingClientRect();
+      const localX = e.clientX - rect.left;
+      const xNorm = (localX - (lastCx - lastR)) / Math.max(1, 2 * lastR);
+      setSplit(xNorm);
+    }
+    cv.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      cv.setPointerCapture(e.pointerId);
+      updateSplitFromPointer(e);
+      sfx.tick();
+    });
+    cv.addEventListener("pointermove", (e) => {
+      if (dragging) updateSplitFromPointer(e);
+    });
+    cv.addEventListener("pointerup", () => { dragging = false; });
+    cv.addEventListener("pointercancel", () => { dragging = false; });
+
+    function drawChamberState(ctx, cx, cy, R, t, stateVac) {
+      if (1 - stateVac > 0.02) {
+        const rim = ctx.createRadialGradient(cx, cy, R * 0.58, cx, cy, R);
+        rim.addColorStop(0, "rgba(232, 114, 52, 0)");
+        rim.addColorStop(0.76, `rgba(232, 114, 52, ${(0.22 * (1 - stateVac)).toFixed(3)})`);
+        rim.addColorStop(1, `rgba(255, 140, 74, ${(0.68 * (1 - stateVac)).toFixed(3)})`);
+        ctx.fillStyle = rim;
+        ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+      }
+
+      const swirlMul = 1.1 - stateVac * 0.62;
+      for (let i = 0; i < NP; i++) {
+        const baseR = radArr[i];
+        const rNorm = stateVac < 0.99
+          ? baseR * (1 - (1 - stateVac) * 0.25 * (1 - baseR))
+          : baseR;
+        const dist = (0.08 + 0.90 * Math.pow(rNorm, 0.85 - (1 - stateVac) * 0.28)) * R;
+        const ang = angArr[i] + t * spdArr[i] * swirlMul * (1.25 - rNorm * 0.55);
+        const px = cx + Math.cos(ang) * dist;
+        const py = cy + Math.sin(ang) * dist;
+        const isCopper = rNorm > (0.64 + stateVac * 0.28);
+        ctx.fillStyle = isCopper
+          ? `rgba(232, 114, 52, ${(0.55 + 0.4 * (1 - stateVac)).toFixed(2)})`
+          : `rgba(238, 242, 247, ${(0.35 + 0.45 * stateVac + 0.15 * (1 - rNorm)).toFixed(2)})`;
+        ctx.fillRect(px, py, sizeArr[i], sizeArr[i]);
+      }
+    }
 
     function render(t, dt) {
       vacMix += (targetVac - vacMix) * Math.min(1, dt * 4.5);
       smx += (mx - smx) * 0.08;
       smy += (my - smy) * 0.08;
 
-      // Interpolate Hero Readout (5.66x -> 2.19x)
-      const ratioVal = 5.66 - vacMix * (5.66 - 2.19);
+      const ratioVal = splitMode
+        ? 2.19 + splitX * (5.66 - 2.19)
+        : 5.66 - vacMix * (5.66 - 2.19);
       const ratioEl = $("h-ratio");
       ratioEl.textContent = ratioVal.toFixed(2) + "×";
-      ratioEl.classList.toggle("is-vac", vacMix > 0.5);
-      $("h-state").textContent = vacMix > 0.5
-        ? "바인더 균일 분포 (6 kPa · 130°C)"
-        : "표면 바인더 편석 (101 kPa · 130°C)";
+      ratioEl.classList.toggle("is-vac", splitMode ? splitX < 0.5 : vacMix > 0.5);
+      $("h-state").textContent = splitMode
+        ? "좌우 분할 비교 · 좌 101 kPa (5.66×) / 우 6 kPa (2.19×)"
+        : (vacMix > 0.5
+          ? "바인더 균일 분포 (6 kPa · 130°C)"
+          : "표면 바인더 편석 (101 kPa · 130°C)");
 
       const { ctx, w, h } = prepCanvas(cv);
       ctx.clearRect(0, 0, w, h);
@@ -1296,10 +1586,13 @@
       const cx = w * 0.5 + (smx - 0.5) * 14;
       const cy = h * 0.47 + (smy - 0.5) * 10;
       const R = Math.max(88, Math.min(w, h) * 0.385);
+      lastCx = cx; lastCy = cy; lastR = R;
+
+      const effVac = splitMode ? 1 - splitX : vacMix;
 
       // Ambient Chamber Aura
       const aura = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R * 1.48);
-      const cuAlpha = 0.24 - vacMix * 0.14;
+      const cuAlpha = 0.24 - effVac * 0.14;
       aura.addColorStop(0, `rgba(232, 114, 52, ${cuAlpha.toFixed(3)})`);
       aura.addColorStop(0.55, `rgba(26, 36, 54, 0.35)`);
       aura.addColorStop(1, "rgba(7, 9, 13, 0)");
@@ -1327,9 +1620,9 @@
         ctx.stroke();
       }
 
-      // Copper Pressure Gauge Arc (101 kPa full arc -> 6 kPa low arc)
-      const arcSpan = Math.PI * (1.75 - vacMix * 1.38);
-      ctx.strokeStyle = vacMix > 0.5 ? "rgba(238, 242, 247, 0.65)" : "#E87234";
+      // Copper Pressure Gauge Arc
+      const arcSpan = Math.PI * (1.75 - effVac * 1.38);
+      ctx.strokeStyle = effVac > 0.5 ? "rgba(238, 242, 247, 0.65)" : "#E87234";
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.arc(0, 0, R + 16, -Math.PI * 0.5, -Math.PI * 0.5 + arcSpan);
@@ -1348,33 +1641,45 @@
       ctx.fill();
       ctx.clip();
 
-      // Atmospheric Copper Rim Segregation Glow vs Vacuum Calm Core
-      if (1 - vacMix > 0.02) {
-        const rim = ctx.createRadialGradient(cx, cy, R * 0.58, cx, cy, R);
-        rim.addColorStop(0, "rgba(232, 114, 52, 0)");
-        rim.addColorStop(0.76, `rgba(232, 114, 52, ${(0.22 * (1 - vacMix)).toFixed(3)})`);
-        rim.addColorStop(1, `rgba(255, 140, 74, ${(0.68 * (1 - vacMix)).toFixed(3)})`);
-        ctx.fillStyle = rim;
-        ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
-      }
+      if (!splitMode) {
+        drawChamberState(ctx, cx, cy, R, t, vacMix);
+      } else {
+        const divX = cx - R + splitX * 2 * R;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(cx - R, cy - R, divX - (cx - R), R * 2);
+        ctx.clip();
+        drawChamberState(ctx, cx, cy, R, t, 0);
+        ctx.restore();
 
-      // Swirling Particles (~8,000)
-      const swirlMul = 1.1 - vacMix * 0.62;
-      for (let i = 0; i < NP; i++) {
-        // Under atmospheric (vacMix=0), outer particles pack closer to rim
-        const baseR = radArr[i];
-        const rNorm = vacMix < 0.99
-          ? baseR * (1 - (1 - vacMix) * 0.25 * (1 - baseR))
-          : baseR;
-        const dist = (0.08 + 0.90 * Math.pow(rNorm, 0.85 - (1 - vacMix) * 0.28)) * R;
-        const ang = angArr[i] + t * spdArr[i] * swirlMul * (1.25 - rNorm * 0.55);
-        const px = cx + Math.cos(ang) * dist;
-        const py = cy + Math.sin(ang) * dist;
-        const isCopper = rNorm > (0.64 + vacMix * 0.28);
-        ctx.fillStyle = isCopper
-          ? `rgba(232, 114, 52, ${(0.55 + 0.4 * (1 - vacMix)).toFixed(2)})`
-          : `rgba(238, 242, 247, ${(0.35 + 0.45 * vacMix + 0.15 * (1 - rNorm)).toFixed(2)})`;
-        ctx.fillRect(px, py, sizeArr[i], sizeArr[i]);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(divX, cy - R, (cx + R) - divX, R * 2);
+        ctx.clip();
+        drawChamberState(ctx, cx, cy, R, t, 1);
+        ctx.restore();
+
+        ctx.strokeStyle = "rgba(238, 242, 247, 0.9)";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(divX, cy - R);
+        ctx.lineTo(divX, cy + R);
+        ctx.stroke();
+
+        ctx.fillStyle = "#0D1118";
+        ctx.strokeStyle = "#E87234";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(divX - 18, cy - 11, 36, 22, 11);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#EEF2F7";
+        ctx.font = "700 10px ui-monospace, Menlo, Consolas, monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("◀ ▶", divX, cy + 0.5);
+        ctx.textBaseline = "alphabetic";
       }
 
       // Inner Glass Specular Highlight
@@ -1389,20 +1694,26 @@
       // Machined Chamber Rim
       ctx.beginPath();
       ctx.arc(cx, cy, R, 0, Math.PI * 2);
-      ctx.strokeStyle = vacMix > 0.5 ? "rgba(238, 242, 247, 0.42)" : "rgba(232, 114, 52, 0.72)";
+      ctx.strokeStyle = effVac > 0.5 ? "rgba(238, 242, 247, 0.42)" : "rgba(232, 114, 52, 0.72)";
       ctx.lineWidth = 2;
       ctx.stroke();
 
       // Crisp 12px Center Telemetry Label inside Bezel Bottom
-      ctx.font = "600 12px " + "ui-monospace, Menlo, Consolas, monospace";
+      ctx.font = "600 12px ui-monospace, Menlo, Consolas, monospace";
       ctx.textAlign = "center";
       ctx.fillStyle = "rgba(168, 178, 193, 0.85)";
       const kpaNow = (101 - vacMix * 95).toFixed(0);
-      ctx.fillText(`CHAMBER ${kpaNow} kPa · 130°C`, cx, cy + R + 32);
+      ctx.fillText(
+        splitMode
+          ? "LEFT 101 kPa (5.66×)  ◀ DRAG ▶  RIGHT 6 kPa (2.19×)"
+          : `CHAMBER ${kpaNow} kPa · 130°C · 좌우 드래그 비교`,
+        cx,
+        cy + R + 32
+      );
       ctx.textAlign = "start";
     }
 
-    return { render };
+    return { render, setVacuum, setSplit };
   })();
 
   /* ══════════════════════════════════════════════════════════
@@ -1554,7 +1865,8 @@
       const cv = mean > 0 ? Math.sqrt(Math.max(0, s2 / cell.length - mean * mean)) / mean : 0;
       if (!cv0 && cv > 0.05) cv0 = cv;
       curCv = cv;
-      uni = cv0 > 0 ? clamp(1 - cv / cv0, 0, 1) : 0;
+      const rawUni = cv0 > 0 ? clamp(1 - cv / cv0, 0, 1) : 0;
+      uni = Math.max(uni * 0.996, rawUni);
       shear = Math.round(clamp(F.maxSpeed() * 18 + 180 * rpm, 120, 980));
       if (!hist.length || t - hist[hist.length - 1][0] > 0.25) {
         hist.push([t, uni]); if (hist.length > 90) hist.shift();
@@ -1574,6 +1886,7 @@
       const gy = clamp(((e.clientY - rect.top - oy) / side) * M, 2, M - 1) | 0;
       const vx = clamp((e.clientX - lx) * 4.5, -60, 60), vy = clamp((e.clientY - ly) * 4.5, -60, 60);
       lx = e.clientX; ly = e.clientY;
+      sfx.stir(Math.hypot(vx, vy));
       for (let dj = -4; dj <= 4; dj++) for (let di = -4; di <= 4; di++) {
         const ii = clamp(gx + di, 1, N), jj = clamp(gy + dj, 1, M);
         F.u[F.at(ii, jj)] += vx; F.v[F.at(ii, jj)] += vy;
@@ -1629,11 +1942,20 @@
       $("m-shear-bar").style.width = clamp((shear / 980) * 100, 5, 100) + "%";
     }
 
-    $("m-rpm").addEventListener("input", (e) => { rpm = Number(e.target.value) / 100; $("m-rpm-v").textContent = e.target.value + "%"; });
-    $("m-reset").addEventListener("click", reset);
+    function setRpm(v) {
+      const val = clamp(Number(v), 30, 180);
+      rpm = val / 100;
+      $("m-rpm").value = val;
+      $("m-rpm-v").textContent = val + "%";
+    }
+    $("m-rpm").addEventListener("input", (e) => setRpm(e.target.value));
+    $("m-reset").addEventListener("click", () => { sfx.tick(); reset(); });
     reset();
     for (let i = 0; i < 48; i++) step(0.025);
-    return { step, render, reset };
+    return {
+      step, render, reset, setRpm,
+      getState: () => ({ uni, curCv, shear, rpm: Math.round(rpm * 100) }),
+    };
   })();
 
   /* ══════════════════════════════════════════════════════════
@@ -1752,18 +2074,49 @@
       }
       c2.strokeStyle = "#EEF2F7"; c2.lineWidth = 2; c2.stroke();
 
+      const mState = mixing.getState();
+      const mixPenalty = Math.max(0, (0.12 - mState.uni) * 140);
+      const effCv = cvvS + mixPenalty;
+      const casEl = $("c-cascade");
+      if (casEl) {
+        const uniPct = Math.round(mState.uni * 100);
+        casEl.textContent = mState.uni < 0.12
+          ? `← 01 믹싱 균일도 ${uniPct}% (덩어리 잔존 +${mixPenalty.toFixed(1)}% 편차 가중)`
+          : `← 01 믹싱 균일도 ${uniPct}% 반영 · 슬러리 분산 양호`;
+        casEl.classList.toggle("is-warn", mState.uni < 0.12);
+      }
+
       $("c-th-big").innerHTML = meanS.toFixed(1) + '<span class="act-big-unit">µm</span>';
-      $("c-cv-val").textContent = cvvS.toFixed(1) + " %";
-      $("c-cv-bar").style.width = clamp(cvvS, 4, 100) + "%";
+      $("c-cv-val").textContent = effCv.toFixed(1) + " %";
+      $("c-cv-bar").style.width = clamp(effCv, 4, 100) + "%";
       $("c-len-val").textContent = lenS.toFixed(0) + " %";
       $("c-len-bar").style.width = clamp(lenS, 4, 100) + "%";
     }
 
+    function setParams(newGap, newSpeed, doReset = true) {
+      gap = clamp(Number(newGap), 8, 28);
+      speed = clamp(Number(newSpeed), 6, 54);
+      $("c-gap").value = gap;
+      $("c-gap-v").textContent = (gap * 8) + " µm";
+      $("c-spd").value = speed;
+      $("c-spd-v").textContent = speed + " m/min";
+      if (doReset) {
+        reset();
+        for (let i = 0; i < 160; i++) step(0.025);
+      }
+    }
     $("c-gap").addEventListener("input", (e) => { gap = Number(e.target.value); $("c-gap-v").textContent = (gap * 8) + " µm"; reset(); });
     $("c-spd").addEventListener("input", (e) => { speed = Number(e.target.value); $("c-spd-v").textContent = speed + " m/min"; });
     reset();
-    for (let i = 0; i < 65; i++) step(0.025);
-    return { step, render, reset };
+    for (let i = 0; i < 160; i++) step(0.025);
+    return {
+      step, render, reset, setParams,
+      getState: () => {
+        const mState = mixing.getState();
+        const mixPenalty = Math.max(0, (0.12 - mState.uni) * 140);
+        return { meanS, cvvS, effCv: cvvS + mixPenalty, lenS, gap, speed };
+      },
+    };
   })();
 
   /* ══════════════════════════════════════════════════════════
@@ -1780,7 +2133,7 @@
     const octx = off.getContext("2d"), img = octx.createImageData(N, M);
     const vapors = Array.from({ length: 24 }, (_, i) => ({ x: (i + 0.5) / 24, y: Math.random(), vy: 0.25 + Math.random() * 0.45, r: 1 + Math.random() * 1.4 }));
 
-    let temp = cfg.temp, press = cfg.press, prog = 0, mig = 1, simT = 0;
+    let temp = cfg.temp, press = cfg.press, prog = 0, mig = 1, simT = 0, thickFactor = 1;
     const idx = (i, j) => j * N + i;
 
     function reset() {
@@ -1797,7 +2150,7 @@
       dt = clamp(dt, 0.004, 0.04);
       simT += dt;
       const rate = (0.10 + (temp - 60) / 90 * 0.85) * (1 + (1 - press / 101) * 0.25);
-      const migK = 0.52 * (0.10 + (temp - 60) / 90 * 1.9) * (0.15 + 0.85 * (press / 101));
+      const migK = 0.52 * thickFactor * (0.10 + (temp - 60) / 90 * 1.9) * (0.15 + 0.85 * (press / 101));
       const flux = rate * 0.95 * dt, D = 0.16;
       c0.set(c); b0.set(b);
       for (let j = 1; j < M - 1; j++) for (let i = 1; i < N - 1; i++) {
@@ -1888,7 +2241,8 @@
     return {
       reset, step, stepVapors, render,
       set(tVal, pVal) { temp = tVal; press = pVal; },
-      get state() { return { temp, press, mig, prog, res: clamp(100 - prog, 0, 100), simT }; },
+      setThickFactor(f) { thickFactor = clamp(f, 0.78, 1.32); },
+      get state() { return { temp, press, mig, prog, res: clamp(100 - prog, 0, 100), simT, thickFactor }; },
     };
   }
 
@@ -1898,6 +2252,8 @@
   const cvDryUsr = $("cv-dry-usr"), cvDryUsrCh = $("cv-dry-usr-chart");
 
   function warmDryPair(sec = 12) {
+    const cState = coating.getState();
+    dryUsr.setThickFactor(cState.meanS / 82);
     dryRef.reset(); dryUsr.reset();
     const n = Math.round(sec * 60);
     for (let i = 0; i < n; i++) { dryRef.step(1 / 60); dryUsr.step(1 / 60); }
@@ -1914,13 +2270,24 @@
   }
   $("d-temp").addEventListener("input", (e) => applyDryUsr(Number(e.target.value), dryUsr.state.press, true));
   $("d-press").addEventListener("input", (e) => applyDryUsr(dryUsr.state.temp, Number(e.target.value), true));
-  $("dp-atm").addEventListener("click", () => applyDryUsr(130, 101, true));
-  $("dp-vac130").addEventListener("click", () => applyDryUsr(130, 6, true));
-  $("dp-vac80").addEventListener("click", () => applyDryUsr(80, 6, true));
-  $("dp-reset").addEventListener("click", () => { dryRef.reset(); dryUsr.reset(); });
+  $("dp-atm").addEventListener("click", () => { sfx.vacuum(false); applyDryUsr(130, 101, true); });
+  $("dp-vac130").addEventListener("click", () => { sfx.vacuum(true); applyDryUsr(130, 6, true); });
+  $("dp-vac80").addEventListener("click", () => { sfx.vacuum(true); applyDryUsr(80, 6, true); });
+  $("dp-reset").addEventListener("click", () => { sfx.tick(); dryRef.reset(); dryUsr.reset(); });
   warmDryPair(12);
 
   function syncDryDOM() {
+    const cState = coating.getState();
+    const tf = clamp(cState.meanS / 82, 0.78, 1.32);
+    dryUsr.setThickFactor(tf);
+    const dCas = $("d-cascade");
+    if (dCas) {
+      dCas.textContent = tf > 1.12
+        ? `← 02 웨트 도포 ${cState.meanS.toFixed(1)} µm 반영 (두꺼운 막 · 편석 계수 ×${tf.toFixed(2)})`
+        : `← 02 웨트 도포 ${cState.meanS.toFixed(1)} µm 반영 · 확산 계수 ×${tf.toFixed(2)}`;
+      dCas.classList.toggle("is-warn", tf > 1.15);
+    }
+
     const r = dryRef.state, u = dryUsr.state;
     $("d-ref-mig").innerHTML = r.mig.toFixed(2) + '<span class="act-big-unit">×</span>';
     $("d-ref-time").textContent = `경과 ${r.simT.toFixed(1)} s`;
@@ -2034,36 +2401,205 @@
       c2.beginPath(); c2.moveTo(curX, 0); c2.lineTo(curX, ch); c2.stroke();
       c2.setLineDash([]);
 
+      const dMig = dryUsr.state.mig;
+      const peelRisk = clamp(((dMig - 2.4) / 3.4) * 100, 0, 100);
+      const effRisk = Math.max(crush, Math.round(peelRisk * 0.85));
+      const kCas = $("k-cascade");
+      if (kCas) {
+        kCas.textContent = peelRisk > 35
+          ? `← 03 바인더 편석 ${dMig.toFixed(2)}× 반영 · 계면 박리 위험 ${Math.round(peelRisk)}%`
+          : `← 03 바인더 편석 ${dMig.toFixed(2)}× 반영 · 계면 접착 양호`;
+        kCas.classList.toggle("is-warn", peelRisk > 35);
+      }
+
       $("k-den-big").innerHTML = den.toFixed(2) + '<span class="act-big-unit">g/cc</span>';
       $("k-por-val").textContent = por.toFixed(1) + "%";
       $("k-por-bar").style.width = clamp((por / 65) * 100, 5, 100) + "%";
-      $("k-crush-val").textContent = Math.round(crush) + "%";
-      $("k-crush-bar").style.width = clamp(crush, 0, 100) + "%";
+      $("k-crush-val").textContent = Math.round(effRisk) + "%";
+      $("k-crush-bar").style.width = clamp(effRisk, 0, 100) + "%";
       $("k-th-label").textContent = `두께 ${thickUm.toFixed(1)} µm`;
     }
 
     function setGap(v) {
-      gapUm = v;
-      $("k-gap").value = v;
-      $("k-gap-v").textContent = v + " µm";
-      $("k-p-100").classList.toggle("is-active", v >= 98);
-      $("k-p-76").classList.toggle("is-active", v >= 70 && v < 98);
-      $("k-p-62").classList.toggle("is-active", v < 70);
+      gapUm = clamp(Number(v), 58, 105);
+      $("k-gap").value = gapUm;
+      $("k-gap-v").textContent = gapUm + " µm";
+      $("k-p-100").classList.toggle("is-active", gapUm >= 98);
+      $("k-p-76").classList.toggle("is-active", gapUm >= 70 && gapUm < 98);
+      $("k-p-62").classList.toggle("is-active", gapUm < 70);
+      if (gapUm < 70) sfx.crack();
     }
     $("k-gap").addEventListener("input", (e) => setGap(Number(e.target.value)));
-    $("k-p-100").addEventListener("click", () => setGap(100));
-    $("k-p-76").addEventListener("click", () => setGap(76));
+    $("k-p-100").addEventListener("click", () => { sfx.tick(); setGap(100); });
+    $("k-p-76").addEventListener("click", () => { sfx.tick(); setGap(76); });
     $("k-p-62").addEventListener("click", () => setGap(62));
 
     reset();
     for (let i = 0; i < 20; i++) step(0.016);
-    return { step, render, reset };
+    return {
+      step, render, reset, setGap,
+      getState: () => {
+        const peelRisk = clamp(((dryUsr.state.mig - 2.4) / 3.4) * 100, 0, 100);
+        return { gapUm, den, thickUm, por, crush, peelRisk, effRisk: Math.max(crush, peelRisk * 0.85) };
+      },
+    };
   })();
+
+  /* ══════════════════════════════════════════════════════════
+     LIVE ELECTRODE REPORT & PNG EXPORT
+     ══════════════════════════════════════════════════════════ */
+  function computeReport() {
+    const m = mixing.getState();
+    const c = coating.getState();
+    const r = dryRef.state;
+    const u = dryUsr.state;
+    const k = calendering.getState();
+
+    let score = 100;
+    const issues = [];
+    if (m.uni < 0.12 || m.rpm < 80) {
+      const pen = Math.max(12, Math.round((0.15 - m.uni) * 140));
+      score -= pen;
+      issues.push("01 믹싱 균일도 부족(" + Math.round(m.uni * 100) + "%)");
+    }
+    if (c.effCv > 55) {
+      const pen = Math.min(22, Math.round((c.effCv - 55) * 0.6));
+      score -= pen;
+      issues.push("02 코팅 편차 과다(" + c.effCv.toFixed(1) + "%)");
+    }
+    if (u.mig > 2.6) {
+      const pen = Math.min(35, Math.round((u.mig - 2.6) * 11));
+      score -= pen;
+      issues.push("03 건조 바인더 편석(" + u.mig.toFixed(2) + "×)");
+    }
+    if (k.crush > 15) {
+      const pen = Math.min(28, Math.round(k.crush * 0.35));
+      score -= pen;
+      issues.push("04 압연 입자 파쇄(" + Math.round(k.crush) + "%)");
+    }
+    if (k.den < 1.40) {
+      score -= 10;
+      issues.push("04 에너지 밀도 미달(" + k.den.toFixed(2) + " g/cc)");
+    }
+    score = clamp(Math.round(score), 0, 100);
+
+    const grade = score >= 85 ? "GRADE A · 양품 전극" : score >= 60 ? "GRADE B · 조건 보완 필요" : "GRADE C · 불량 위험";
+    const diag = issues.length === 0
+      ? `01~04 공정 조건이 모두 균형 범위입니다 (${u.press} kPa · ${u.temp}°C 진공 건조 · ${k.den.toFixed(2)} g/cc).`
+      : `병목 진단: ${issues.join(" · ")}`;
+    return { score, grade, diag, m, c, r, u, k };
+  }
+
+  let lastSummarySync = 0;
+  function syncSummary(force = false) {
+    const now = performance.now();
+    if (!force && now - lastSummarySync < 180) return;
+    lastSummarySync = now;
+    const rep = computeReport();
+    const { m, c, r, u, k } = rep;
+
+    const banner = $("report-banner");
+    const gradeEl = $("rep-grade");
+    if (banner && gradeEl) {
+      const warn = rep.score < 85;
+      banner.classList.toggle("is-pass", !warn);
+      banner.classList.toggle("is-warn", warn);
+      gradeEl.classList.toggle("is-warn", warn);
+      gradeEl.textContent = `${rep.grade} (${rep.score}점)`;
+      $("rep-diag").textContent = rep.diag;
+    }
+
+    $("sum-m-val").textContent = `${m.shear} 1/s`;
+    $("sum-m-desc").textContent = `교반 세기 ${m.rpm}% · 혼합 균일도 ${Math.round(m.uni * 100)}% (CV ${m.curCv.toFixed(2)})`;
+    $("sum-c-val").textContent = `${c.meanS.toFixed(1)} µm`;
+    $("sum-c-desc").textContent = `다이 틈새 ${c.gap * 8} µm · 속도 ${c.speed} m/min · 유효 편차 ${c.effCv.toFixed(1)}%`;
+    $("sum-d-val").textContent = `${r.mig.toFixed(2)} → ${u.mig.toFixed(2)}×`;
+    $("sum-d-desc").textContent = `${u.press} kPa · ${u.temp}°C 조건 · 잔류 용매 ${u.res.toFixed(1)}%`;
+    $("sum-k-val").textContent = `${k.den.toFixed(2)} g/cc`;
+    $("sum-k-desc").textContent = `두께 ${k.thickUm.toFixed(1)} µm · 공극률 ${k.por.toFixed(1)}% · 위험도 ${Math.round(k.effRisk)}%`;
+  }
+
+  $("btn-opt-all").addEventListener("click", () => {
+    mixing.reset();
+    mixing.setRpm(130);
+    for (let i = 0; i < 80; i++) mixing.step(0.025);
+    mixing.render();
+    coating.setParams(14, 18, true);
+    coating.render(0.016);
+    applyDryUsr(130, 6, true);
+    dryRef.render(cvDryRef, cvDryRefCh);
+    dryUsr.render(cvDryUsr, cvDryUsrCh);
+    syncDryDOM();
+    calendering.setGap(76);
+    for (let i = 0; i < 20; i++) calendering.step(0.016);
+    calendering.render();
+    sfx.vacuum(true);
+    syncSummary(true);
+  });
+
+  $("btn-save-card").addEventListener("click", () => {
+    sfx.tick();
+    const rep = computeReport();
+    const out = document.createElement("canvas");
+    out.width = 1200; out.height = 630;
+    const g = out.getContext("2d");
+    g.fillStyle = "#07090D"; g.fillRect(0, 0, 1200, 630);
+    g.strokeStyle = "rgba(230,234,240,0.16)"; g.lineWidth = 2; g.strokeRect(28, 28, 1144, 574);
+
+    g.fillStyle = "#6C7687"; g.font = "600 18px ui-monospace, Menlo, Consolas, monospace";
+    g.fillText("ELECTRODE · 01—04 LIVE COUPLED REPORT", 64, 84);
+
+    g.fillStyle = rep.score >= 85 ? "#EEF2F7" : "#E87234";
+    g.font = "800 44px system-ui, sans-serif";
+    g.fillText(`${rep.grade} (${rep.score}점)`, 64, 146);
+
+    g.fillStyle = "#A8B2C1"; g.font = "500 21px system-ui, sans-serif";
+    g.fillText(rep.diag.slice(0, 72), 64, 192);
+
+    const cards = [
+      ["01 · MIXING", `${rep.m.shear} 1/s`, `균일도 ${Math.round(rep.m.uni * 100)}%`],
+      ["02 · COATING", `${rep.c.meanS.toFixed(1)} µm`, `유효 편차 ${rep.c.effCv.toFixed(1)}%`],
+      ["03 · DRYING", `${rep.u.mig.toFixed(2)}×`, `${rep.u.press} kPa · ${rep.u.temp}°C`],
+      ["04 · CALENDERING", `${rep.k.den.toFixed(2)} g/cc`, `두께 ${rep.k.thickUm.toFixed(1)} µm · 공극 ${rep.k.por.toFixed(1)}%`],
+    ];
+    cards.forEach((item, idx) => {
+      const x = 64 + idx * 272, y = 248, w = 252, h = 230;
+      g.fillStyle = "#0D1118"; g.fillRect(x, y, w, h);
+      g.strokeStyle = idx === 2 ? "rgba(232,114,52,0.55)" : "rgba(230,234,240,0.14)";
+      g.lineWidth = 1.5; g.strokeRect(x, y, w, h);
+      g.fillStyle = "#6C7687"; g.font = "700 15px ui-monospace, Menlo, Consolas, monospace";
+      g.fillText(item[0], x + 22, y + 42);
+      g.fillStyle = idx === 2 ? "#E87234" : "#EEF2F7";
+      g.font = "800 34px ui-monospace, Menlo, Consolas, monospace";
+      g.fillText(item[1], x + 22, y + 114);
+      g.fillStyle = "#A8B2C1"; g.font = "500 17px system-ui, sans-serif";
+      g.fillText(item[2], x + 22, y + 168);
+    });
+
+    g.fillStyle = "#6C7687"; g.font = "500 16px ui-monospace, Menlo, Consolas, monospace";
+    g.fillText("electrode-process.baekjoohoon.workers.dev", 64, 560);
+
+    const a = document.createElement("a");
+    a.download = "electrode-report.png";
+    a.href = out.toDataURL("image/png");
+    a.click();
+  });
 
   /* ══════════════════════════════════════════════════════════
      MAIN LOOP (rAF first line + try/catch)
      ══════════════════════════════════════════════════════════ */
   let simClock = 0, lastNow = performance.now(), frozen = false;
+  function setFrozenState(f) {
+    frozen = !!f;
+    const bf = $("btn-freeze");
+    if (bf) {
+      bf.textContent = frozen ? "재개" : "일시정지";
+      bf.setAttribute("aria-pressed", frozen ? "true" : "false");
+      bf.classList.toggle("is-on", frozen);
+    }
+    return frozen;
+  }
+  $("btn-freeze").addEventListener("click", () => { sfx.tick(); setFrozenState(!frozen); });
 
   heroCore.render(0, 0.016);
   mixing.render();
@@ -2072,6 +2608,7 @@
   dryUsr.render(cvDryUsr, cvDryUsrCh);
   syncDryDOM();
   calendering.render();
+  syncSummary(true);
 
   function frame(now) {
     requestAnimationFrame(frame);
@@ -2091,6 +2628,7 @@
           syncDryDOM();
         }
         if (visible.calendering) { calendering.step(dt); calendering.render(); }
+        syncSummary(false);
       }
     } catch (err) {
       window.__err.push(String((err && err.message) || err));
@@ -2105,6 +2643,9 @@
       visible: { ...visible },
       dryRef: dryRef.state,
       dryUsr: dryUsr.state,
+      report: computeReport(),
+      soundOn: sfx.isOn(),
+      frozen,
       errors: window.__err.length,
     }),
     layout: () => ({
@@ -2115,7 +2656,8 @@
     }),
     overflow: () => document.documentElement.scrollWidth > innerWidth,
     externalLinks: () => document.querySelectorAll("a[href]").length,
-    freeze: (f) => { frozen = f === undefined ? true : !!f; return frozen; },
+    freeze: (f) => setFrozenState(f === undefined ? true : !!f),
+    report: computeReport,
     bench: (n = 15) => {
       const t0 = performance.now();
       for (let i = 0; i < n; i++) {
