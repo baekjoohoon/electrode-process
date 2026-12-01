@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ELECTRODE · 6 kPa 진공 챔버 — 2차전지 전극 공정 4단계</title>
+<title>건조에서 갈린다 — 2차전지 전극 공정 4단계</title>
 <meta name="description" content="믹싱, 코팅, 건조, 압연. 품질이 갈리는 세 번째 공정 건조에서 온도 대신 압력을 낮추는 4단계 전극 물리 시뮬레이션.">
 <meta name="theme-color" content="#07090D">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307090D'/%3E%3Crect x='5' y='6' width='22' height='3' fill='%23EEF2F7'/%3E%3Crect x='5' y='12' width='22' height='3' fill='%23A8B2C1'/%3E%3Crect x='5' y='18' width='22' height='3' fill='%236C7687'/%3E%3Crect x='5' y='24' width='22' height='3' fill='%23E87234'/%3E%3C/svg%3E">
@@ -75,92 +75,6 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
-  /* ── Vacuum Depressurization Opening Shutter (Vertical Split Doors) ── */
-  .shutter {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    pointer-events: auto;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .shutter.is-done { pointer-events: none; }
-  .door {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 50.5%;
-    background: linear-gradient(180deg, #06080C 0%, #0B0F17 100%);
-    transition: transform 1.44s var(--ease);
-    z-index: 1;
-  }
-  .door-top { top: 0; border-bottom: 1px solid rgba(232, 114, 52, 0.45); }
-  .door-bot { bottom: 0; border-top: 1px solid rgba(232, 114, 52, 0.45); }
-  .shutter.is-done .door-top { transform: translateY(-102%); }
-  .shutter.is-done .door-bot { transform: translateY(102%); }
-
-  .shutter-scan {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 50%;
-    height: 2px;
-    z-index: 2;
-    background: linear-gradient(90deg, transparent 0%, var(--accent) 50%, transparent 100%);
-    box-shadow: 0 0 24px var(--accent);
-    transition: opacity 0.35s ease;
-  }
-  .shutter.is-done .shutter-scan { opacity: 0; }
-
-  .shutter-core {
-    position: relative;
-    z-index: 3;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    padding: 24px;
-    text-align: center;
-    transition: opacity 0.55s ease, transform 0.8s var(--ease);
-  }
-  .shutter.is-done .shutter-core {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-  .shutter-kpa {
-    font-family: var(--mono);
-    font-variant-numeric: tabular-nums;
-    font-size: clamp(44px, 9vw, 112px);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1;
-    color: var(--fg);
-    transition: text-shadow 0.35s ease;
-  }
-  .shutter-kpa.is-locked {
-    text-shadow: 0 0 32px rgba(232, 114, 52, 0.55);
-    animation: kpaLock 0.8s ease-in-out infinite alternate;
-  }
-  @keyframes kpaLock {
-    from { text-shadow: 0 0 18px rgba(232, 114, 52, 0.35); }
-    to { text-shadow: 0 0 40px rgba(232, 114, 52, 0.72); }
-  }
-  .shutter-kpa span { color: var(--accent); font-size: 0.42em; margin-left: 6px; }
-  .shutter-tag {
-    font-size: clamp(15px, 2vw, 22px);
-    font-weight: 700;
-    color: var(--fg-soft);
-    letter-spacing: -0.02em;
-  }
-  .shutter-skip {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    color: var(--mute);
-  }
-
   /* ── Custom Electrode SVG Logo ───────────────────────────── */
   .logo-lockup {
     display: inline-flex;
@@ -224,7 +138,7 @@
     border-radius: 999px;
     padding: 7px 14px;
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--fg-soft);
     cursor: pointer;
@@ -256,7 +170,7 @@
     border-radius: 999px;
     padding: 7px 12px;
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--fg-soft);
     cursor: pointer;
@@ -274,8 +188,8 @@
     .nav-ko { display: none; }
   }
   @media (max-width: 780px) {
-    .nav-btn { padding: 6px 10px; font-size: 11px; }
-    .util-btn { padding: 6px 9px; font-size: 11px; }
+    .nav-btn { padding: 6px 10px; font-size: 12px; }
+    .util-btn { padding: 6px 9px; font-size: 12px; }
   }
   @media (max-width: 560px) {
     .topbar { padding: 10px 12px; gap: 6px; }
@@ -284,8 +198,8 @@
   @media (max-width: 420px) {
     .logo-lockup { display: none; }
     .topbar { justify-content: center; gap: 6px; }
-    .nav-btn { padding: 5px 8px; font-size: 11px; }
-    .util-btn { padding: 5px 8px; font-size: 11px; }
+    .nav-btn { padding: 5px 8px; font-size: 12px; }
+    .util-btn { padding: 5px 8px; font-size: 12px; }
   }
 
   /* ── HERO: Monumental Central Vacuum Chamber Viewport ────── */
@@ -314,7 +228,7 @@
     height: 1px;
     background: linear-gradient(90deg, transparent, rgba(230, 234, 240, 0.32));
     transform-origin: right center;
-    animation: ruleExpand 1.1s var(--ease) 4.75s both;
+    animation: ruleExpand 0.9s var(--ease) 0.1s both;
   }
   .kicker-rule--right {
     background: linear-gradient(90deg, rgba(230, 234, 240, 0.32), transparent);
@@ -357,7 +271,7 @@
     50% { opacity: 0.45; transform: scale(1.35); }
   }
   .kicker-text {
-    font-size: clamp(12px, 1vw, 13px);
+    font-size: clamp(13px, 1vw, 14px);
     font-weight: 600;
     letter-spacing: 0.22em;
     text-indent: 0.22em;
@@ -367,7 +281,7 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: kickerSettle 1.15s var(--ease) 4.7s both, kickerSheen 4.5s ease-in-out 6.0s infinite;
+    animation: kickerSettle 0.9s var(--ease) 0.05s both, kickerSheen 4.5s ease-in-out 1.4s infinite;
   }
   @keyframes kickerSettle {
     from { opacity: 0; letter-spacing: 0.38em; transform: translateY(8px); }
@@ -381,15 +295,22 @@
   .hero-stage {
     position: relative;
     flex: 1 1 auto;
-    min-height: clamp(245px, 44vh, 500px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    height: clamp(250px, 48vh, 500px);
+    min-height: clamp(250px, 44vh, 500px);
   }
-  #cv-hero-core {
+  #cv-hero-gl, #cv-hero-core {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
-    height: clamp(245px, 48vh, 500px);
+    height: 100%;
+  }
+  #cv-hero-gl {
+    pointer-events: none;
+    z-index: 1;
+  }
+  #cv-hero-core {
+    z-index: 0;
     cursor: ew-resize;
     touch-action: pan-y;
   }
@@ -425,7 +346,7 @@
     border-radius: 999px;
     padding: 7px 14px;
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--fg-soft);
     cursor: pointer;
@@ -463,10 +384,10 @@
     gap: 2px;
     min-width: 0;
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 13px;
     color: var(--fg-soft);
   }
-  .hero-kpi-meta strong { color: var(--fg); font-size: 13px; }
+  .hero-kpi-meta strong { color: var(--fg); font-size: 14px; }
   @media (max-width: 640px) {
     .hero-kpi-line { flex-wrap: wrap; }
   }
@@ -558,7 +479,7 @@
     gap: 10px 18px;
     margin-bottom: clamp(24px, 3.6vh, 40px);
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 13px;
     letter-spacing: 0.12em;
     color: var(--mute);
     text-transform: uppercase;
@@ -602,7 +523,7 @@
   .act-big-num--cu { color: var(--accent); }
   .act-big-unit { font-size: 0.38em; font-weight: 600; color: var(--fg-soft); margin-left: 5px; }
   .act-copy {
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.65;
     color: var(--fg-soft);
     max-width: 46ch;
@@ -624,7 +545,7 @@
     justify-content: space-between;
     align-items: baseline;
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 14px;
     color: var(--mute);
   }
   .gauge-head strong { font-size: 16px; color: var(--fg); font-variant-numeric: tabular-nums; }
@@ -649,10 +570,10 @@
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--fg-soft);
   }
-  .ctrl-label b { font-family: var(--mono); font-size: 13px; color: var(--fg); }
+  .ctrl-label b { font-family: var(--mono); font-size: 14px; color: var(--fg); }
   input[type="range"] {
     width: 100%;
     height: 22px;
@@ -668,7 +589,7 @@
     border-radius: 999px;
     padding: 7px 14px;
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--fg);
     cursor: pointer;
@@ -696,7 +617,7 @@
     padding-bottom: 10px;
     border-bottom: 1px solid var(--line);
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 14px;
     color: var(--mute);
   }
   .chamber-title {
@@ -742,11 +663,11 @@
     align-items: center;
     gap: 10px;
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 14px;
     color: var(--mute);
   }
   .chart-box canvas { display: block; width: 100%; height: 74px; }
-  .chamber-hint { font-family: var(--mono); font-size: 12px; color: var(--mute); }
+  .chamber-hint { font-family: var(--mono); font-size: 14px; color: var(--mute); }
 
   /* ── ACT 03: DRYING CLIMAX (Dual Chambers, Compact Viewport Fit) ── */
   #stage-drying { padding-block: clamp(44px, 5.5vh, 64px); }
@@ -787,7 +708,7 @@
   }
   .delta-tag {
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     padding: 4px 10px;
     border-radius: 999px;
@@ -809,7 +730,7 @@
 
   .cascade-chip {
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.5;
     color: var(--fg-soft);
     background: var(--surface);
@@ -857,7 +778,7 @@
     align-self: flex-start;
     gap: 8px;
     font-family: var(--mono);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 800;
     letter-spacing: 0.06em;
     padding: 5px 12px;
@@ -870,7 +791,7 @@
     color: #07090D;
   }
   .report-diag {
-    font-size: 14px;
+    font-size: 15px;
     color: var(--fg-soft);
     line-height: 1.5;
     word-break: keep-all;
@@ -897,10 +818,10 @@
     gap: 8px;
   }
   .sum-card--cu { border-color: rgba(232, 114, 52, 0.45); }
-  .sum-no { font-family: var(--mono); font-size: 12px; color: var(--mute); font-weight: 700; }
+  .sum-no { font-family: var(--mono); font-size: 13px; color: var(--mute); font-weight: 700; }
   .sum-val { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 28px; font-weight: 850; letter-spacing: -0.04em; color: var(--fg); }
   .sum-card--cu .sum-val { color: var(--accent); }
-  .sum-desc { font-size: 14px; color: var(--fg-soft); line-height: 1.5; }
+  .sum-desc { font-size: 15px; color: var(--fg-soft); line-height: 1.5; }
 
   footer {
     border-top: 1px solid var(--line);
@@ -915,14 +836,12 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px 24px;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--mute);
   }
 
-  html.instant .shutter { display: none !important; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .shutter { display: none !important; }
     .kicker-rule, .kicker-dot, .kicker-text, .is-pop, .is-stamp, .is-recoil { animation: none !important; }
     .kicker-text { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--fg-soft); }
   }
@@ -930,25 +849,6 @@
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
-
-<!-- Opening Vacuum Depressurization Shutter (Vertical Split Doors) -->
-<div class="shutter" id="shutter" aria-hidden="true">
-  <div class="door door-top"></div>
-  <div class="door door-bot"></div>
-  <div class="shutter-scan"></div>
-  <div class="shutter-core">
-    <svg width="44" height="44" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-      <rect x="4" y="5" width="28" height="4" rx="1" fill="#EEF2F7"/>
-      <rect x="4" y="12" width="28" height="4" rx="1" fill="#A8B2C1"/>
-      <rect x="4" y="19" width="28" height="4" rx="1" fill="#6C7687"/>
-      <rect x="4" y="26" width="28" height="5" rx="1" fill="#E87234"/>
-    </svg>
-    <div class="shutter-kpa" id="shutter-kpa">101.3<span>kPa</span></div>
-    <p class="shutter-tag">온도 대신 압력을 낮춘다 — 4단계 전극 물리</p>
-    <span class="shutter-skip">CLICK ANYWHERE TO ENTER</span>
-  </div>
-</div>
-
 <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
 <!-- Fixed Header & Internal Pill Navigation (Zero <a href> Links) -->
@@ -960,7 +860,7 @@
       <rect x="4" y="19" width="28" height="4" rx="1" fill="#6C7687"/>
       <rect x="4" y="26" width="28" height="5" rx="1" fill="#E87234"/>
     </svg>
-    <span class="logo-text">ELECTRODE <span class="logo-sub">· 01—04</span></span>
+    <span class="logo-text">ELECTRODE</span>
   </div>
 
   <nav class="pill-nav" aria-label="전극 공정 단계 이동">
@@ -986,12 +886,13 @@
       <span class="kicker-rule" aria-hidden="true"></span>
       <span class="kicker-badge">
         <span class="kicker-dot" aria-hidden="true"></span>
-        <span class="kicker-text">2차전지 제조 공정</span>
+        <span class="kicker-text">2차전지 전극 공정</span>
       </span>
       <span class="kicker-rule kicker-rule--right" aria-hidden="true"></span>
     </div>
 
     <div class="hero-stage">
+      <canvas id="cv-hero-gl" aria-hidden="true"></canvas>
       <canvas id="cv-hero-core" aria-label="진공 건조 챔버 실시간 입자 및 바인더 분포 뷰포트"></canvas>
     </div>
 
@@ -1006,14 +907,14 @@
           <div class="hero-ratio" id="h-ratio">5.66×</div>
           <div class="hero-kpi-meta">
             <strong id="h-state">표면 바인더 편석 (101 kPa · 130°C)</strong>
-            <span>동일 반죽 30초 건조 · 표면 바인더 농도</span>
+            <span>30초 건조 기준 표면 농도</span>
           </div>
         </div>
       </div>
 
       <div class="hero-right">
         <h1 class="hero-headline">품질은 세 번째,<br><em>건조</em>에서 갈린다.</h1>
-        <p class="hero-sub">믹싱 · 코팅 · 건조 · 압연 — 브라우저에서 직접 푸는 4단계 실시간 물리 엔진</p>
+        <p class="hero-sub">믹싱·코팅·건조·압연 4단계 실시간 물리 시뮬레이션</p>
         <div class="hero-cta-row">
           <button type="button" class="cta-btn" id="hero-cta">4단계 물리 체험 ↓</button>
           <button type="button" class="pill-btn" id="btn-tour" aria-pressed="false">▶ 자동 시연</button>
@@ -1028,15 +929,14 @@
   <section class="act" id="stage-mixing" data-stage="mixing">
     <div class="act-inner">
       <div class="act-head">
-        <span><span class="act-idx">01 / 04</span>MIXING — 슬러리 교반</span>
-        <span>INCOMPRESSIBLE NAVIER-STOKES · 2D</span>
+        <span><span class="act-idx">01 / 04</span>MIXING · 슬러리 교반</span>
       </div>
 
       <div class="act-grid">
         <div class="act-info">
           <h2 class="act-title">뭉친 반죽을<br><em>찢어 분산</em>한다</h2>
           <div class="act-big-num" id="m-cv-big">1.80<span class="act-big-unit">CV</span></div>
-          <p class="act-copy">활물질과 도전재, 바인더를 용매에 넣고 편심 교반기로 전단을 겁니다. 고형분 덩어리가 풀려야 다음 코팅에서 균일한 막이 나옵니다.</p>
+          <p class="act-copy">편심 교반 전단으로 고형분 덩어리를 풀어 코팅 균일도를 확보합니다.</p>
 
           <div class="panel-box">
             <div class="gauge-item">
@@ -1051,28 +951,28 @@
 
           <div class="panel-box">
             <div class="ctrl-row">
-              <label class="ctrl-label" for="m-rpm">임펠러 교반 세기 <b id="m-rpm-v">100%</b></label>
+              <label class="ctrl-label" for="m-rpm">임펠러 세기 <b id="m-rpm-v">100%</b></label>
               <input id="m-rpm" type="range" min="30" max="180" step="10" value="100">
             </div>
             <div class="pill-row">
-              <button type="button" class="pill-btn" id="m-reset">초기 덩어리 리셋 ↻</button>
+              <button type="button" class="pill-btn" id="m-reset">덩어리 리셋 ↻</button>
             </div>
           </div>
         </div>
 
         <div class="chamber">
           <div class="chamber-bar">
-            <span class="chamber-title"><span class="live-dot" aria-hidden="true"></span>SLURRY CHAMBER · 상면</span>
+            <span class="chamber-title"><span class="live-dot" aria-hidden="true"></span>SLURRY TANK</span>
             <span id="m-part-label">20,000 PARTICLES</span>
           </div>
           <div class="canvas-box is-drag">
             <canvas id="cv-mixing" aria-label="슬러리 믹싱 실시간 유체 시뮬레이션"></canvas>
           </div>
           <div class="chart-box">
-            <div class="chart-head"><span>실시간 혼합 균일도 추이 (0 → 100%)</span><span>균일도</span></div>
+            <div class="chart-head"><span>혼합 균일도 추이</span><span>0 → 100%</span></div>
             <canvas id="cv-mixing-chart" aria-hidden="true"></canvas>
           </div>
-          <p class="chamber-hint">탱크 내부를 드래그하면 유체에 추가 전단력이 즉시 반영됩니다.</p>
+          <p class="chamber-hint">드래그로 유체 전단 추가</p>
         </div>
       </div>
     </div>
@@ -1084,16 +984,15 @@
   <section class="act" id="stage-coating" data-stage="coating">
     <div class="act-inner">
       <div class="act-head">
-        <span><span class="act-idx">02 / 04</span>COATING — 슬롯다이 도포</span>
-        <span>SLOT-DIE SHEAR FLOW ON Cu FOIL</span>
+        <span><span class="act-idx">02 / 04</span>COATING · 슬롯다이 도포</span>
       </div>
 
       <div class="act-grid">
         <div class="act-info">
           <h2 class="act-title">구리박 위에<br><em>얇고 고르게</em> 입힌다</h2>
           <div class="act-big-num act-big-num--cu" id="c-th-big">152.9<span class="act-big-unit">µm</span></div>
-          <p class="act-copy">다이 틈새와 라인 속도의 균형이 무너지면 도포 두께 편차가 커집니다. 슬라이더를 밀어 유막 변화를 실시간으로 확인하세요.</p>
-          <div class="cascade-chip" id="c-cascade">← 01 믹싱 균일도 반영 중</div>
+          <p class="act-copy">다이 틈새와 라인 속도를 맞춰 균일한 웨트 유막을 도포합니다.</p>
+          <div class="cascade-chip" id="c-cascade">← 01 믹싱 반영</div>
 
           <div class="panel-box">
             <div class="gauge-item">
@@ -1120,17 +1019,17 @@
 
         <div class="chamber">
           <div class="chamber-bar">
-            <span class="chamber-title"><span class="live-dot" aria-hidden="true"></span>SLOT-DIE COATING · 단면</span>
-            <span>Cu FOIL 8 µm</span>
+            <span class="chamber-title"><span class="live-dot" aria-hidden="true"></span>SLOT-DIE · 단면</span>
+            <span>Cu 8 µm</span>
           </div>
           <div class="canvas-box">
             <canvas id="cv-coating" aria-label="슬롯다이 코팅 유동 시뮬레이션"></canvas>
           </div>
           <div class="chart-box">
-            <div class="chart-head"><span>길이 방향 웨트 두께 프로파일 (µm)</span><span>실선: 두께 / 점선: 평균</span></div>
+            <div class="chart-head"><span>웨트 두께 프로파일 (µm)</span><span>실선: 두께 / 점선: 평균</span></div>
             <canvas id="cv-coating-chart" aria-hidden="true"></canvas>
           </div>
-          <p class="chamber-hint">다이 틈새와 웹 속도를 조절해 코팅 유막 안정성을 확인하세요.</p>
+          <p class="chamber-hint">틈새·속도로 유막 안정화</p>
         </div>
       </div>
     </div>
@@ -1142,59 +1041,56 @@
   <section class="act" id="stage-drying" data-stage="drying">
     <div class="act-inner">
       <div class="act-head">
-        <span><span class="act-idx">03 / 04 · CRITICAL STAGE</span>DRYING — 용매 증발과 바인더 이류</span>
-        <span>DUAL SOLVENT PDE CHAMBERS</span>
+        <span><span class="act-idx">03 / 04 · CRITICAL</span>DRYING · 용매 증발</span>
       </div>
 
       <h2 class="act-title">온도 대신 <em>압력</em>을 낮춘다</h2>
-      <p class="act-copy">겉면이 먼저 마르면 안쪽 용매가 빠져나오며 바인더를 표면으로 끌고 올라갑니다. 같은 130°C에서도 압력을 6 kPa로 낮추면 바인더 편석이 61% 줄어듭니다.</p>
-      <div class="cascade-chip cascade-chip--dry" id="d-cascade">← 02 도포 두께 반영 중</div>
+      <p class="act-copy">130°C에서도 압력을 6 kPa로 낮추면 바인더 편석이 61% 줄어듭니다.</p>
+      <div class="cascade-chip cascade-chip--dry" id="d-cascade">← 02 도포 두께 반영</div>
 
       <div class="dry-ctrl-strip">
         <div class="pill-row">
-          <button type="button" class="pill-btn" id="dp-atm">대기압 101 kPa · 130°C</button>
+          <button type="button" class="pill-btn" id="dp-atm">101 kPa · 130°C</button>
           <button type="button" class="pill-btn is-active" id="dp-vac130">진공 6 kPa · 130°C</button>
-          <button type="button" class="pill-btn" id="dp-vac80">저온 진공 6 kPa · 80°C</button>
-          <button type="button" class="pill-btn" id="dp-reset">0초부터 다시 ↻</button>
+          <button type="button" class="pill-btn" id="dp-vac80">저온 6 kPa · 80°C</button>
+          <button type="button" class="pill-btn" id="dp-reset">0초부터 ↻</button>
         </div>
         <div class="dry-sliders">
           <div class="ctrl-row">
-            <label class="ctrl-label" for="d-temp">드라이어 온도 <b id="d-temp-v">130 °C</b></label>
+            <label class="ctrl-label" for="d-temp">온도 <b id="d-temp-v">130 °C</b></label>
             <input id="d-temp" type="range" min="60" max="150" step="5" value="130">
           </div>
           <div class="ctrl-row">
-            <label class="ctrl-label" for="d-press">챔버 압력 <b id="d-press-v">6 kPa (진공)</b></label>
+            <label class="ctrl-label" for="d-press">압력 <b id="d-press-v">6 kPa (진공)</b></label>
             <input id="d-press" type="range" min="5" max="101" step="1" value="6">
           </div>
         </div>
       </div>
 
       <div class="dual-chambers">
-        <!-- Left Chamber: Reference 101 kPa · 130°C -->
         <div class="chamber">
           <div class="chamber-bar">
-            <span class="chamber-title"><span class="live-dot" aria-hidden="true"></span>REFERENCE · 101 kPa · 130°C</span>
-            <span id="d-ref-time">경과 0.0 s</span>
+            <span class="chamber-title"><span class="live-dot" aria-hidden="true"></span>기준 · 101 kPa · 130°C</span>
+            <span id="d-ref-time">0.0 s</span>
           </div>
           <div class="chamber-kpi-top">
             <div class="act-big-num act-big-num--cu" id="d-ref-mig">5.66<span class="act-big-unit">×</span></div>
-            <span class="delta-tag">대기압 기준 · 표면 편석</span>
+            <span class="delta-tag">대기압 기준</span>
           </div>
           <div class="canvas-box canvas-box--dry">
             <canvas id="cv-dry-ref" aria-label="101 kPa 대기압 기준 건조 단면"></canvas>
           </div>
           <div class="chart-box">
-            <div class="chart-head"><span>깊이 분포 (좌: 표면 → 우: Cu 박)</span><span>바인더 · 용매</span></div>
+            <div class="chart-head"><span>깊이 분포 (표면 → Cu)</span><span>바인더 · 용매</span></div>
             <canvas id="cv-dry-ref-chart" aria-hidden="true"></canvas>
           </div>
-          <p class="chamber-hint">잔류 용매 <b id="d-ref-res" style="color:var(--fg)">91.2%</b> · 건조 진행 <b id="d-ref-prog" style="color:var(--fg)">8.8%</b></p>
+          <p class="chamber-hint">잔류 <b id="d-ref-res" style="color:var(--fg)">91.2%</b> · 진행 <b id="d-ref-prog" style="color:var(--fg)">8.8%</b></p>
         </div>
 
-        <!-- Right Chamber: Interactive User Condition -->
         <div class="chamber">
           <div class="chamber-bar">
-            <span class="chamber-title"><span class="live-dot" aria-hidden="true"></span>CHAMBER B · <span id="d-usr-cond">6 kPa · 130°C</span></span>
-            <span id="d-usr-time">경과 0.0 s</span>
+            <span class="chamber-title"><span class="live-dot" aria-hidden="true"></span>비교 · <span id="d-usr-cond">6 kPa · 130°C</span></span>
+            <span id="d-usr-time">0.0 s</span>
           </div>
           <div class="chamber-kpi-top">
             <div class="act-big-num" id="d-usr-mig">2.19<span class="act-big-unit">×</span></div>
@@ -1204,10 +1100,10 @@
             <canvas id="cv-dry-usr" aria-label="사용자 설정 조건 건조 단면"></canvas>
           </div>
           <div class="chart-box">
-            <div class="chart-head"><span>깊이 분포 (좌: 표면 → 우: Cu 박)</span><span>바인더 · 용매</span></div>
+            <div class="chart-head"><span>깊이 분포 (표면 → Cu)</span><span>바인더 · 용매</span></div>
             <canvas id="cv-dry-usr-chart" aria-hidden="true"></canvas>
           </div>
-          <p class="chamber-hint">잔류 용매 <b id="d-usr-res" style="color:var(--fg)">91.2%</b> · 건조 진행 <b id="d-usr-prog" style="color:var(--fg)">8.8%</b></p>
+          <p class="chamber-hint">잔류 <b id="d-usr-res" style="color:var(--fg)">91.2%</b> · 진행 <b id="d-usr-prog" style="color:var(--fg)">8.8%</b></p>
         </div>
       </div>
     </div>
@@ -1219,54 +1115,53 @@
   <section class="act" id="stage-calendering" data-stage="calendering">
     <div class="act-inner">
       <div class="act-head">
-        <span><span class="act-idx">04 / 04</span>CALENDERING — 롤 압연</span>
-        <span>PARTICLE CONTACT COMPACTION</span>
+        <span><span class="act-idx">04 / 04</span>CALENDERING · 롤 압연</span>
       </div>
 
       <div class="act-grid">
         <div class="act-info">
           <h2 class="act-title">눌러서<br><em>에너지 밀도</em>를 올린다</h2>
           <div class="act-big-num" id="k-den-big">1.51<span class="act-big-unit">g/cc</span></div>
-          <p class="act-copy">마른 전극을 두 스틸 롤 사이로 압축해 밀도를 높입니다. 압축률 30%를 넘기면 입자가 파쇄되고 리튬 이온 통로가 막힙니다.</p>
-          <div class="cascade-chip" id="k-cascade">← 03 바인더 편석 반영 중</div>
+          <p class="act-copy">두 스틸 롤로 압연해 밀도를 높이며, 압축률 30% 초과 시 입자가 파쇄됩니다.</p>
+          <div class="cascade-chip" id="k-cascade">← 03 바인더 편석 반영</div>
 
           <div class="panel-box">
             <div class="gauge-item">
-              <div class="gauge-head"><span>공극률 (Porosity)</span><strong id="k-por-val">44.1%</strong></div>
+              <div class="gauge-head"><span>공극률</span><strong id="k-por-val">44.1%</strong></div>
               <div class="gauge-track"><div class="gauge-fill" id="k-por-bar"></div></div>
             </div>
             <div class="gauge-item">
-              <div class="gauge-head"><span>입자 파쇄 위험</span><strong class="cu" id="k-crush-val">0%</strong></div>
+              <div class="gauge-head"><span>파쇄 위험</span><strong class="cu" id="k-crush-val">0%</strong></div>
               <div class="gauge-track"><div class="gauge-fill cu" id="k-crush-bar"></div></div>
             </div>
           </div>
 
           <div class="panel-box">
             <div class="ctrl-row">
-              <label class="ctrl-label" for="k-gap">롤 간격 (목표 두께) <b id="k-gap-v">76 µm</b></label>
+              <label class="ctrl-label" for="k-gap">롤 간격 <b id="k-gap-v">76 µm</b></label>
               <input id="k-gap" type="range" min="58" max="105" step="1" value="76">
             </div>
             <div class="pill-row">
               <button type="button" class="pill-btn" id="k-p-100">100 µm</button>
               <button type="button" class="pill-btn is-active" id="k-p-76">76 µm 적정</button>
-              <button type="button" class="pill-btn" id="k-p-62">62 µm · 과압</button>
+              <button type="button" class="pill-btn" id="k-p-62">62 µm 과압</button>
             </div>
           </div>
         </div>
 
         <div class="chamber">
           <div class="chamber-bar">
-            <span class="chamber-title"><span class="live-dot" aria-hidden="true"></span>TWIN ROLL PRESS · 288 입자</span>
+            <span class="chamber-title"><span class="live-dot" aria-hidden="true"></span>ROLL PRESS · 288 입자</span>
             <span id="k-th-label">두께 76.0 µm</span>
           </div>
           <div class="canvas-box">
             <canvas id="cv-calendering" aria-label="전극 롤 압연 입자 압축 시뮬레이션"></canvas>
           </div>
           <div class="chart-box">
-            <div class="chart-head"><span>압축률 대비 밀도 · 파쇄 위험 트레이드오프</span><span>밀도 / 파쇄 위험</span></div>
+            <div class="chart-head"><span>밀도 · 파쇄 위험 곡선</span><span>밀도 / 파쇄</span></div>
             <canvas id="cv-calendering-chart" aria-hidden="true"></canvas>
           </div>
-          <p class="chamber-hint">롤 간격을 70 µm 아래로 내리면 과압 응력 입자가 구리색으로 점등됩니다.</p>
+          <p class="chamber-hint">입자 클릭 시 반동 · 70 µm 미만 과압</p>
         </div>
       </div>
     </div>
@@ -1278,18 +1173,17 @@
   <section class="act" id="stage-summary" data-stage="summary">
     <div class="act-inner">
       <div class="act-head">
-        <span><span class="act-idx">SUMMARY</span>내가 만든 전극 성적표</span>
-        <span>01 → 04 LIVE COUPLED REPORT</span>
+        <span><span class="act-idx">SUMMARY</span>내 전극 성적표</span>
       </div>
 
       <div class="report-banner is-pass" id="report-banner">
         <div class="report-meta">
           <span class="report-grade" id="rep-grade">GRADE A · 양품 전극</span>
-          <p class="report-diag" id="rep-diag">01~04 공정 조건이 모두 균형 범위입니다. 6 kPa 진공 건조로 표면 편석을 억제했습니다.</p>
+          <p class="report-diag" id="rep-diag">01~04 공정이 모두 균형 범위입니다.</p>
         </div>
         <div class="report-actions">
-          <button type="button" class="pill-btn is-active" id="btn-opt-all">최적 조건 자동 맞춤</button>
-          <button type="button" class="pill-btn" id="btn-save-card">성적표 PNG 저장</button>
+          <button type="button" class="pill-btn is-active" id="btn-opt-all">최적 조건 맞춤</button>
+          <button type="button" class="pill-btn" id="btn-save-card">PNG 저장</button>
         </div>
       </div>
 
@@ -1297,22 +1191,22 @@
         <article class="sum-card">
           <span class="sum-no">01 · MIXING</span>
           <div class="sum-val" id="sum-m-val">680 1/s</div>
-          <p class="sum-desc" id="sum-m-desc">편심 교반 전단으로 고형분 덩어리 불균일 지수 해소</p>
+          <p class="sum-desc" id="sum-m-desc">고형분 덩어리 분산</p>
         </article>
         <article class="sum-card">
           <span class="sum-no">02 · COATING</span>
           <div class="sum-val" id="sum-c-val">152.9 µm</div>
-          <p class="sum-desc" id="sum-c-desc">다이 틈새 112 µm 기준 웨트 도포 두께 및 길이 방향 편차</p>
+          <p class="sum-desc" id="sum-c-desc">웨트 도포 두께 및 편차</p>
         </article>
         <article class="sum-card sum-card--cu">
           <span class="sum-no">03 · DRYING</span>
           <div class="sum-val" id="sum-d-val">5.66 → 2.19×</div>
-          <p class="sum-desc" id="sum-d-desc">동일 130°C에서 압력을 6 kPa로 낮춰 표면 바인더 편석 억제</p>
+          <p class="sum-desc" id="sum-d-desc">6 kPa 진공 편석 억제</p>
         </article>
         <article class="sum-card">
           <span class="sum-no">04 · CALENDERING</span>
           <div class="sum-val" id="sum-k-val">1.51 g/cc</div>
-          <p class="sum-desc" id="sum-k-desc">목표 두께 76 µm 압연 · 공극률 44.1% · 파쇄 위험 0%</p>
+          <p class="sum-desc" id="sum-k-desc">목표 76 µm · 공극 44.1%</p>
         </article>
       </div>
     </div>
@@ -1321,8 +1215,7 @@
 
 <footer>
   <div class="foot-row">
-    <span>© 2026 · 제1회 해커톤: 랜딩톤 출품작 · 유체(Navier-Stokes)·용매 확산 PDE·입자 압축 모델 바닐라 JS 직접 구현(외부 라이브러리 0) · 서체 Pretendard (SIL OFL 1.1)</span>
-    <span class="mono">MIXING · COATING · DRYING · CALENDERING</span>
+    <span>© 2026 · 건조에서 갈린다 · 바닐라 JS·WebGL 직접 구현 · Pretendard (SIL OFL 1.1)</span>
   </div>
 </footer>
 
@@ -1333,51 +1226,11 @@
   const $ = (id) => document.getElementById(id);
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const skipIntro = new URLSearchParams(location.search).has("skipIntro");
   function triggerAnim(el, cls) {
     if (!el || reduce) return;
     el.classList.remove(cls);
     void el.offsetWidth;
     el.classList.add(cls);
-  }
-
-  /* ── 0. Vacuum Depressurization Shutter (0.5s hold + 3.0s quartic ramp + 1.0s hold) ── */
-  const shutter = $("shutter");
-  const shutterKpa = $("shutter-kpa");
-  if (skipIntro) document.documentElement.classList.add("instant");
-
-  let shutterSkipped = false;
-  let tAuto = 0;
-  function closeShutter() {
-    shutterSkipped = true;
-    if (tAuto) clearTimeout(tAuto);
-    if (!shutter || shutter.classList.contains("is-done")) return;
-    shutter.classList.add("is-done");
-  }
-  if (shutter && !reduce && !skipIntro) {
-    shutter.addEventListener("click", closeShutter, { once: true });
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (shutterSkipped || shutter.classList.contains("is-done")) return;
-      const start = performance.now();
-      const holdStart = 500;
-      const dur = 3000;
-      function tickKpa(now) {
-        if (shutterSkipped || shutter.classList.contains("is-done")) return;
-        const elapsed = now - start;
-        const p = elapsed <= holdStart ? 0 : clamp((elapsed - holdStart) / dur, 0, 1);
-        const ease = 1 - Math.pow(1 - p, 4);
-        const val = 101.3 - ease * (101.3 - 6.0);
-        if (shutterKpa) {
-          shutterKpa.innerHTML = val.toFixed(1) + "<span>kPa</span>";
-          if (p >= 1) shutterKpa.classList.add("is-locked");
-        }
-        if (p < 1) requestAnimationFrame(tickKpa);
-      }
-      requestAnimationFrame(tickKpa);
-      tAuto = setTimeout(closeShutter, 4500);
-    }));
-  } else if (shutter) {
-    shutter.classList.add("is-done");
   }
 
   /* ── 1. Navigation, Scroll Progress, Audio & Pause ─────────── */
@@ -1532,10 +1385,11 @@
   }
 
   /* ══════════════════════════════════════════════════════════
-     HERO SCULPTURAL VACUUM CHAMBER VIEWPORT (~8,000 Particles)
+     HERO SCULPTURAL VACUUM CHAMBER VIEWPORT (~8,000 WebGL Particles)
      ══════════════════════════════════════════════════════════ */
   const heroCore = (() => {
     const cv = $("cv-hero-core");
+    const cvGl = $("cv-hero-gl");
     const NP = innerWidth < 768 ? 4200 : 8000;
     const radArr = new Float32Array(NP);
     const angArr = new Float32Array(NP);
@@ -1547,6 +1401,114 @@
       spdArr[i] = 0.25 + Math.random() * 0.85;
       sizeArr[i] = Math.random() > 0.88 ? 2.1 : 1.25;
     }
+
+    // Initialize hardware-accelerated WebGL particle renderer
+    const glState = (() => {
+      if (!cvGl) return null;
+      const gl = cvGl.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: false })
+        || cvGl.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: false });
+      if (!gl) return null;
+      const vsSrc = `
+        attribute float a_rad;
+        attribute float a_ang;
+        attribute float a_spd;
+        attribute float a_size;
+        uniform vec2 u_res;
+        uniform float u_dpr;
+        uniform vec3 u_geom;
+        uniform float u_t;
+        uniform float u_vac;
+        uniform float u_split;
+        uniform float u_divX;
+        uniform vec4 u_wave;
+        varying vec4 v_color;
+        void main() {
+          float cx = u_geom.x, cy = u_geom.y, R = u_geom.z;
+          float ang0 = a_ang + u_t * a_spd * (1.1 - u_vac * 0.62) * (1.25 - a_rad * 0.55);
+          float approxX = cx + cos(ang0) * (0.08 + 0.90 * a_rad) * R;
+          float sVac = u_split > 0.5 ? (approxX < u_divX ? 0.0 : 1.0) : u_vac;
+          float rNorm = sVac < 0.99 ? a_rad * (1.0 - (1.0 - sVac) * 0.25 * (1.0 - a_rad)) : a_rad;
+          float dist = (0.08 + 0.90 * pow(max(rNorm, 0.0001), 0.85 - (1.0 - sVac) * 0.28)) * R;
+          float ang = a_ang + u_t * a_spd * (1.1 - sVac * 0.62) * (1.25 - rNorm * 0.55);
+          vec2 pos = vec2(cx + cos(ang) * dist, cy + sin(ang) * dist);
+          if (u_wave.w > 0.01) {
+            vec2 dw = pos - u_wave.xy;
+            float wd = length(dw);
+            if (wd > 0.5 && abs(wd - u_wave.z) < 65.0) {
+              float disp = exp(-pow((wd - u_wave.z) / 26.0, 2.0)) * 24.0 * u_wave.w;
+              pos += (dw / wd) * disp;
+            }
+          }
+          float inCircle = step(length(pos - vec2(cx, cy)), R - 1.5);
+          float inHandle = u_split > 0.5 ? step(abs(pos.x - u_divX), 19.0) * step(abs(pos.y - cy), 12.0) : 0.0;
+          float isCopper = step(0.64 + sVac * 0.28, rNorm);
+          vec3 cu = vec3(0.91, 0.447, 0.204);
+          vec3 ice = vec3(0.933, 0.949, 0.969);
+          float aCu = 0.58 + 0.38 * (1.0 - sVac);
+          float aIce = 0.38 + 0.45 * sVac + 0.15 * (1.0 - rNorm);
+          v_color = vec4(mix(ice, cu, isCopper), mix(aIce, aCu, isCopper) * inCircle * (1.0 - inHandle));
+          vec2 ndc = (pos / u_res) * 2.0 - 1.0;
+          gl_Position = vec4(ndc.x, -ndc.y, 0.0, 1.0);
+          gl_PointSize = a_size * u_dpr * 1.45;
+        }
+      `;
+      const fsSrc = `
+        precision mediump float;
+        varying vec4 v_color;
+        void main() {
+          float d = length(gl_PointCoord - vec2(0.5));
+          if (d > 0.5 || v_color.a < 0.01) discard;
+          float soft = smoothstep(0.5, 0.12, d);
+          gl_FragColor = vec4(v_color.rgb, v_color.a * soft);
+        }
+      `;
+      const compile = (type, src) => {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) return null;
+        return sh;
+      };
+      const vs = compile(gl.VERTEX_SHADER, vsSrc);
+      const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+      if (!vs || !fs) return null;
+      const prog = gl.createProgram();
+      gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+
+      const bufData = new Float32Array(NP * 4);
+      for (let i = 0; i < NP; i++) {
+        bufData[i * 4] = radArr[i];
+        bufData[i * 4 + 1] = angArr[i];
+        bufData[i * 4 + 2] = spdArr[i];
+        bufData[i * 4 + 3] = sizeArr[i];
+      }
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, bufData, gl.STATIC_DRAW);
+      gl.useProgram(prog);
+      const bindAttr = (name, offset) => {
+        const loc = gl.getAttribLocation(prog, name);
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 1, gl.FLOAT, false, 16, offset);
+      };
+      bindAttr("a_rad", 0);
+      bindAttr("a_ang", 4);
+      bindAttr("a_spd", 8);
+      bindAttr("a_size", 12);
+
+      return {
+        gl,
+        uRes: gl.getUniformLocation(prog, "u_res"),
+        uDpr: gl.getUniformLocation(prog, "u_dpr"),
+        uGeom: gl.getUniformLocation(prog, "u_geom"),
+        uT: gl.getUniformLocation(prog, "u_t"),
+        uVac: gl.getUniformLocation(prog, "u_vac"),
+        uSplit: gl.getUniformLocation(prog, "u_split"),
+        uDivX: gl.getUniformLocation(prog, "u_divX"),
+        uWave: gl.getUniformLocation(prog, "u_wave"),
+      };
+    })();
 
     let targetVac = 0; // 0 = 101 kPa atmospheric (5.66x), 1 = 6 kPa vacuum (2.19x)
     let vacMix = 0;
@@ -1624,32 +1586,34 @@
 
       const swirlMul = 1.1 - stateVac * 0.62;
       const hasWaves = waves.length > 0;
-      for (let i = 0; i < NP; i++) {
-        const baseR = radArr[i];
-        const rNorm = stateVac < 0.99
-          ? baseR * (1 - (1 - stateVac) * 0.25 * (1 - baseR))
-          : baseR;
-        const dist = (0.08 + 0.90 * Math.pow(rNorm, 0.85 - (1 - stateVac) * 0.28)) * R;
-        const ang = angArr[i] + t * spdArr[i] * swirlMul * (1.25 - rNorm * 0.55);
-        let px = cx + Math.cos(ang) * dist;
-        let py = cy + Math.sin(ang) * dist;
-        if (hasWaves) {
-          for (let wi = 0; wi < waves.length; wi++) {
-            const wv = waves[wi];
-            const dx = px - wv.x, dy = py - wv.y;
-            const d = Math.hypot(dx, dy);
-            if (d > 0.5 && Math.abs(d - wv.r) < 65) {
-              const disp = Math.exp(-Math.pow((d - wv.r) / 26, 2)) * 24 * wv.alpha;
-              px += (dx / d) * disp;
-              py += (dy / d) * disp;
+      if (!glState) {
+        for (let i = 0; i < NP; i++) {
+          const baseR = radArr[i];
+          const rNorm = stateVac < 0.99
+            ? baseR * (1 - (1 - stateVac) * 0.25 * (1 - baseR))
+            : baseR;
+          const dist = (0.08 + 0.90 * Math.pow(rNorm, 0.85 - (1 - stateVac) * 0.28)) * R;
+          const ang = angArr[i] + t * spdArr[i] * swirlMul * (1.25 - rNorm * 0.55);
+          let px = cx + Math.cos(ang) * dist;
+          let py = cy + Math.sin(ang) * dist;
+          if (hasWaves) {
+            for (let wi = 0; wi < waves.length; wi++) {
+              const wv = waves[wi];
+              const dx = px - wv.x, dy = py - wv.y;
+              const d = Math.hypot(dx, dy);
+              if (d > 0.5 && Math.abs(d - wv.r) < 65) {
+                const disp = Math.exp(-Math.pow((d - wv.r) / 26, 2)) * 24 * wv.alpha;
+                px += (dx / d) * disp;
+                py += (dy / d) * disp;
+              }
             }
           }
+          const isCopper = rNorm > (0.64 + stateVac * 0.28);
+          ctx.fillStyle = isCopper
+            ? `rgba(232, 114, 52, ${(0.55 + 0.4 * (1 - stateVac)).toFixed(2)})`
+            : `rgba(238, 242, 247, ${(0.35 + 0.45 * stateVac + 0.15 * (1 - rNorm)).toFixed(2)})`;
+          ctx.fillRect(px, py, sizeArr[i], sizeArr[i]);
         }
-        const isCopper = rNorm > (0.64 + stateVac * 0.28);
-        ctx.fillStyle = isCopper
-          ? `rgba(232, 114, 52, ${(0.55 + 0.4 * (1 - stateVac)).toFixed(2)})`
-          : `rgba(238, 242, 247, ${(0.35 + 0.45 * stateVac + 0.15 * (1 - rNorm)).toFixed(2)})`;
-        ctx.fillRect(px, py, sizeArr[i], sizeArr[i]);
       }
 
       for (let wi = 0; wi < waves.length; wi++) {
@@ -1817,9 +1781,31 @@
         cy + R + 32
       );
       ctx.textAlign = "start";
+
+      if (glState) {
+        const { gl } = glState;
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        const gw = Math.max(1, Math.round(w * dpr)), gh = Math.max(1, Math.round(h * dpr));
+        if (cvGl.width !== gw || cvGl.height !== gh) { cvGl.width = gw; cvGl.height = gh; }
+        gl.viewport(0, 0, gw, gh);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        gl.uniform2f(glState.uRes, w, h);
+        gl.uniform1f(glState.uDpr, dpr);
+        gl.uniform3f(glState.uGeom, cx, cy, R);
+        gl.uniform1f(glState.uT, t);
+        gl.uniform1f(glState.uVac, vacMix);
+        gl.uniform1f(glState.uSplit, splitMode ? 1.0 : 0.0);
+        gl.uniform1f(glState.uDivX, cx - R + splitX * 2 * R);
+        const wv = waves.length ? waves[waves.length - 1] : null;
+        gl.uniform4f(glState.uWave, wv ? wv.x : 0, wv ? wv.y : 0, wv ? wv.r : 0, wv ? wv.alpha : 0);
+        gl.drawArrays(gl.POINTS, 0, NP);
+      }
     }
 
-    return { render, setVacuum, setSplit, emitCenterWave: () => emitWave(lastCx, lastCy, targetVac === 1) };
+    return { render, setVacuum, setSplit, hasGL: () => !!glState, emitCenterWave: () => emitWave(lastCx, lastCy, targetVac === 1) };
   })();
 
   /* ══════════════════════════════════════════════════════════
@@ -2212,8 +2198,8 @@
       if (casEl) {
         const uniPct = Math.round(mState.uni * 100);
         casEl.textContent = mState.uni < 0.12
-          ? `← 01 믹싱 균일도 ${uniPct}% (덩어리 잔존 +${mixPenalty.toFixed(1)}% 편차 가중)`
-          : `← 01 믹싱 균일도 ${uniPct}% 반영 · 슬러리 분산 양호`;
+          ? `← 01 균일도 ${uniPct}% (+${mixPenalty.toFixed(1)}% 편차)`
+          : `← 01 균일도 ${uniPct}% · 분산 양호`;
         casEl.classList.toggle("is-warn", mState.uni < 0.12);
       }
 
@@ -2463,8 +2449,8 @@
     const dCas = $("d-cascade");
     if (dCas) {
       dCas.textContent = tf > 1.12
-        ? `← 02 웨트 도포 ${cState.meanS.toFixed(1)} µm 반영 (두꺼운 막 · 편석 계수 ×${tf.toFixed(2)})`
-        : `← 02 웨트 도포 ${cState.meanS.toFixed(1)} µm 반영 · 확산 계수 ×${tf.toFixed(2)}`;
+        ? `← 02 두께 ${cState.meanS.toFixed(1)} µm (편석 ×${tf.toFixed(2)})`
+        : `← 02 두께 ${cState.meanS.toFixed(1)} µm · 계수 ×${tf.toFixed(2)}`;
       dCas.classList.toggle("is-warn", tf > 1.15);
     }
 
@@ -2646,8 +2632,8 @@
       const kCas = $("k-cascade");
       if (kCas) {
         kCas.textContent = peelRisk > 35
-          ? `← 03 바인더 편석 ${dMig.toFixed(2)}× 반영 · 계면 박리 위험 ${Math.round(peelRisk)}%`
-          : `← 03 바인더 편석 ${dMig.toFixed(2)}× 반영 · 계면 접착 양호`;
+          ? `← 03 편석 ${dMig.toFixed(2)}× · 박리 위험 ${Math.round(peelRisk)}%`
+          : `← 03 편석 ${dMig.toFixed(2)}× · 접착 양호`;
         kCas.classList.toggle("is-warn", peelRisk > 35);
       }
 
@@ -2728,10 +2714,10 @@
     }
     score = clamp(Math.round(score), 0, 100);
 
-    const grade = score >= 85 ? "GRADE A · 양품 전극" : score >= 60 ? "GRADE B · 조건 보완 필요" : "GRADE C · 불량 위험";
+    const grade = score >= 85 ? "GRADE A · 양품" : score >= 60 ? "GRADE B · 보완" : "GRADE C · 위험";
     const diag = issues.length === 0
-      ? `01~04 공정 조건이 모두 균형 범위입니다 (${u.press} kPa · ${u.temp}°C 진공 건조 · ${k.den.toFixed(2)} g/cc).`
-      : `병목 진단: ${issues.join(" · ")}`;
+      ? `전 공정 균형 (${u.press} kPa · ${u.temp}°C · ${k.den.toFixed(2)} g/cc)`
+      : `병목: ${issues.join(" · ")}`;
     return { score, grade, diag, m, c, r, u, k };
   }
 
@@ -2755,13 +2741,13 @@
     }
 
     $("sum-m-val").textContent = `${m.shear} 1/s`;
-    $("sum-m-desc").textContent = `교반 세기 ${m.rpm}% · 혼합 균일도 ${Math.round(m.uni * 100)}% (CV ${m.curCv.toFixed(2)})`;
+    $("sum-m-desc").textContent = `세기 ${m.rpm}% · 균일도 ${Math.round(m.uni * 100)}%`;
     $("sum-c-val").textContent = `${c.meanS.toFixed(1)} µm`;
-    $("sum-c-desc").textContent = `다이 틈새 ${c.gap * 8} µm · 속도 ${c.speed} m/min · 유효 편차 ${c.effCv.toFixed(1)}%`;
+    $("sum-c-desc").textContent = `틈새 ${c.gap * 8} µm · 편차 ${c.effCv.toFixed(1)}%`;
     $("sum-d-val").textContent = `${r.mig.toFixed(2)} → ${u.mig.toFixed(2)}×`;
-    $("sum-d-desc").textContent = `${u.press} kPa · ${u.temp}°C 조건 · 잔류 용매 ${u.res.toFixed(1)}%`;
+    $("sum-d-desc").textContent = `${u.press} kPa · 잔류 ${u.res.toFixed(1)}%`;
     $("sum-k-val").textContent = `${k.den.toFixed(2)} g/cc`;
-    $("sum-k-desc").textContent = `두께 ${k.thickUm.toFixed(1)} µm · 공극률 ${k.por.toFixed(1)}% · 위험도 ${Math.round(k.effRisk)}%`;
+    $("sum-k-desc").textContent = `${k.thickUm.toFixed(1)} µm · 공극 ${k.por.toFixed(1)}%`;
   }
 
   function playStamp() {
@@ -2951,6 +2937,7 @@
       soundOn: sfx.isOn(),
       frozen,
       tourActive,
+      webgl: heroCore.hasGL(),
       errors: window.__err.length,
     }),
     layout: () => ({
